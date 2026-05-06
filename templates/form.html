@@ -1,0 +1,118 @@
+{% extends "layout.html" %}
+{% block title %}Build Your 3G — Eliances{% endblock %}
+
+{% block content %}
+<div class="page">
+
+  <!-- Step indicator -->
+  <div class="steps" id="step-indicator">
+    <div class="step active" data-step="1">
+      <div class="step-dot">1</div>
+      <span class="step-label">Got</span>
+    </div>
+    <div class="step-line"></div>
+    <div class="step pending" data-step="2">
+      <div class="step-dot">2</div>
+      <span class="step-label">Give</span>
+    </div>
+    <div class="step-line"></div>
+    <div class="step pending" data-step="3">
+      <div class="step-dot">3</div>
+      <span class="step-label">Get</span>
+    </div>
+    <div class="step-line"></div>
+    <div class="step pending" data-step="4">
+      <div class="step-dot">4</div>
+      <span class="step-label">Generate</span>
+    </div>
+  </div>
+
+  <!-- Step 1: Got -->
+  <div class="form-step" id="step-1">
+    <div class="section-eyebrow">Got</div>
+    <h1 class="section-title">What do you bring<br>to the table?</h1>
+    <p class="section-desc">Got is your foundation. Share your expertise, who you help, and the results you get for them.</p>
+
+    <div class="field">
+      <label for="got_name_role">Your name and what you do</label>
+      <input type="text" id="got_name_role" name="got_name_role" placeholder="e.g. I'm Sarah Chen, and I help e-commerce brands cut their ad costs">
+    </div>
+    <div class="field">
+      <label for="got_who">Who do you typically help?</label>
+      <input type="text" id="got_who" name="got_who" placeholder="e.g. Small business owners, real estate agents, SaaS founders">
+    </div>
+    <div class="field">
+      <label for="got_result">What result do you get for them? Be specific.</label>
+      <textarea id="got_result" name="got_result" rows="3" placeholder="e.g. My clients typically see a 40% drop in cost-per-acquisition within the first 90 days"></textarea>
+    </div>
+    <div class="field">
+      <label for="got_cred">Quick credibility: years of experience or a standout fact <span class="optional">(optional)</span></label>
+      <input type="text" id="got_cred" name="got_cred" placeholder="e.g. 12 years, managed $40M in ad spend, certified CPA, etc.">
+    </div>
+
+    <div class="actions">
+      <a href="/" class="btn-back">← Back</a>
+      <button class="btn-next" onclick="nextStep(1)">Continue to Give →</button>
+    </div>
+    <p class="progress-note">Step 1 of 3</p>
+  </div>
+
+  <!-- Step 2: Give -->
+  <div class="form-step hidden" id="step-2">
+    <div class="section-eyebrow">Give</div>
+    <h1 class="section-title">What do you offer<br>the community?</h1>
+    <p class="section-desc">Give is the pillar of Eliances. Share how you can help others — a free consultation, an audit, a resource, or personal support.</p>
+
+    <div class="field">
+      <label for="give_offer">What can you offer Eliances members right now?</label>
+      <input type="text" id="give_offer" name="give_offer" placeholder="e.g. Free 30-minute strategy call, complimentary website audit, etc.">
+    </div>
+    <div class="field">
+      <label for="give_who">Who is this offer best suited for?</label>
+      <textarea id="give_who" name="give_who" rows="3" placeholder="e.g. Entrepreneurs trying to land their first 10 clients, business owners who feel stuck on their marketing"></textarea>
+    </div>
+
+    <div class="actions">
+      <button class="btn-back" onclick="prevStep(2)">← Back</button>
+      <button class="btn-next" onclick="nextStep(2)">Continue to Get →</button>
+    </div>
+    <p class="progress-note">Step 2 of 3</p>
+  </div>
+
+  <!-- Step 3: Get -->
+  <div class="form-step hidden" id="step-3">
+    <div class="section-eyebrow">Get</div>
+    <h1 class="section-title">What are you<br>looking for?</h1>
+    <p class="section-desc">Get is your ask. Be specific — the more precise you are, the easier it is for someone in the room to connect you.</p>
+
+    <div class="field">
+      <label for="get_who">Exactly what type of person or business are you looking for?</label>
+      <textarea id="get_who" name="get_who" rows="3" placeholder="e.g. E-commerce founders doing at least $500K/year who feel like they're leaving money on the table with their ads"></textarea>
+    </div>
+    <div class="field">
+      <label for="get_how">Best way to connect them with you?</label>
+      <input type="text" id="get_how" name="get_how" placeholder="e.g. A warm intro, a direct message, or just mention my name">
+    </div>
+
+    <div class="actions">
+      <button class="btn-back" onclick="prevStep(3)">← Back</button>
+      <button class="btn-next" id="generate-btn" onclick="generateThreeG()">Generate My 3G →</button>
+    </div>
+    <p class="progress-note">Step 3 of 3</p>
+  </div>
+
+  <!-- Step 4: Generating -->
+  <div class="form-step hidden" id="step-4">
+    <div class="generating-wrap">
+      <div class="spinner"></div>
+      <p class="generating-text">Building your 3G...</p>
+      <p class="generating-sub">This takes about 10–15 seconds.</p>
+    </div>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='form.js') }}"></script>
+{% endblock %}

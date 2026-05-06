@@ -1,0 +1,21 @@
+{% extends "layout.html" %}
+{% block title %}Login — 3G Builder{% endblock %}
+
+{% block content %}
+<div class="login-wrap">
+  <div class="login-card">
+    <div class="hero-eyebrow">Eliances · 3G Builder</div>
+    <h1 class="login-title">Enter password to continue</h1>
+    {% if error %}
+      <p class="login-error">{{ error }}</p>
+    {% endif %}
+    <form method="POST" action="/login">
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Enter access password" autofocus>
+      </div>
+      <button type="submit" class="btn-start" style="width:100%">Continue →</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

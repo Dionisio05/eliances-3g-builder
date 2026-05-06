@@ -1,0 +1,49 @@
+{% extends "layout.html" %}
+{% block title %}Your 3G — Eliances{% endblock %}
+
+{% block content %}
+<div class="output-wrap">
+
+  <div class="output-eyebrow">Your 3G is ready</div>
+
+  <div class="output-card" id="output-card">
+    <div class="output-label">60-Second 3G Presentation</div>
+    <p class="output-text" id="output-text"></p>
+  </div>
+
+  <div class="output-actions no-print">
+    <button class="btn-copy" onclick="copyText()" id="copy-btn">Copy to clipboard</button>
+    <button class="btn-print" onclick="window.print()">Download as PDF</button>
+  </div>
+
+  <p class="output-hint no-print">To save as PDF: click "Download as PDF," then choose "Save as PDF" in your print dialog.</p>
+
+  <div class="output-footer no-print">
+    <a href="/" class="btn-back-link">← Build another 3G</a>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function() {
+  const result = sessionStorage.getItem("threeg_result");
+  if (!result) {
+    window.location.href = "/build";
+    return;
+  }
+  document.getElementById("output-text").textContent = result;
+  sessionStorage.removeItem("threeg_result");
+})();
+
+function copyText() {
+  const text = document.getElementById("output-text").innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.getElementById("copy-btn");
+    btn.textContent = "Copied!";
+    setTimeout(() => btn.textContent = "Copy to clipboard", 2000);
+  });
+}
+</script>
+{% endblock %}
