@@ -66,7 +66,7 @@ def result():
 
 # ── Generation ──────────────────────────────────────────────────────────────
 
-SYSTEM_PROMPT = """You write polished 60-second introductions for Eliances business networking roundtables.
+SYSTEM_PROMPT = """You write polished 60-second introductions for Eliances business networking ROUNDtables.
 Eliances uses the 3G methodology: Got (what you bring), Give (what you offer the community), Get (what you're looking for).
 Write in first person, conversational and confident, no bullet points, no headers — just flowing prose.
 Target length: 160–170 words. Structure: Got → Give → Get, blended naturally.
